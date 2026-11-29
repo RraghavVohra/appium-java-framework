@@ -1,5 +1,6 @@
 package com.raghav.appium.base;
 
+import com.raghav.appium.utils.ConfigReader;
 import io.appium.java_client.android.AndroidDriver;
 import io.appium.java_client.android.options.UiAutomator2Options;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -13,12 +14,9 @@ import java.time.Duration;
 
 /**
  * Parent class for all tests: opens one Appium session per test class and closes it afterwards.
- * Test classes extend this class and contain only test logic.
+ * All session settings come from config.properties (overridable with -Dkey=value).
  */
 public abstract class BaseTest {
-
-    private static final String APPIUM_SERVER_URL = "http://127.0.0.1:4723";
-    private static final Duration EXPLICIT_WAIT = Duration.ofSeconds(10);
 
     // protected: accessible to subclasses (the tests) and classes in the same package
     protected AndroidDriver driver;
@@ -27,13 +25,13 @@ public abstract class BaseTest {
     @BeforeClass(alwaysRun = true)
     public void startSession() {
         UiAutomator2Options options = new UiAutomator2Options()
-                .setUdid("emulator-5554")
-                .setAppPackage("com.android.settings")
-                .setAppActivity(".Settings")
-                .setNewCommandTimeout(Duration.ofSeconds(120));
+                .setUdid(ConfigReader.get("device.udid"))
+                .setAppPackage(ConfigReader.get("app.package"))
+                .setAppActivity(ConfigReader.get("app.activity"))
+                .setNewCommandTimeout(Duration.ofSeconds(ConfigReader.getInt("timeout.new.command")));
 
         driver = new AndroidDriver(buildServerUrl(), options);
-        wait = new WebDriverWait(driver, EXPLICIT_WAIT);
+        wait = new WebDriverWait(driver, Duration.ofSeconds(ConfigReader.getInt("timeout.explicit.wait")));
     }
 
     @AfterClass(alwaysRun = true)
@@ -44,11 +42,12 @@ public abstract class BaseTest {
     }
 
     private static URL buildServerUrl() {
+        String serverUrl = ConfigReader.get("appium.server.url");
         try {
-            return URI.create(APPIUM_SERVER_URL).toURL();
-        } catch (MalformedURLException e) {
+            return URI.create(serverUrl).toURL();
+        } catch (MalformedURLException | IllegalArgumentException e) {
             // A wrong server URL is a configuration error; fail fast with a clear message
-            throw new IllegalStateException("Invalid Appium server URL: " + APPIUM_SERVER_URL, e);
+            throw new IllegalStateException("Invalid appium.server.url in config: " + serverUrl, e);
         }
     }
 }
