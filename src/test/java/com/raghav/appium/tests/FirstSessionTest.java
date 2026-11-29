@@ -12,7 +12,7 @@ public class FirstSessionTest extends BaseTest {
 
     private static final String SETTINGS_PACKAGE = "com.android.settings";
 
-    @Test
+    @Test(groups = "smoke")
     public void settingsAppShouldOpen() {
         // Ask the UiAutomator2 driver which package is currently in the foreground
         String currentPackage = (String) driver.executeScript("mobile: getCurrentPackage");

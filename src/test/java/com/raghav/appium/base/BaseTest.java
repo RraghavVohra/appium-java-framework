@@ -26,12 +26,17 @@ public abstract class BaseTest {
     public void startSession() {
         UiAutomator2Options options = new UiAutomator2Options()
                 .setUdid(ConfigReader.get("device.udid"))
-                .setAppPackage(ConfigReader.get("app.package"))
-                .setAppActivity(ConfigReader.get("app.activity"))
+                .setAppPackage(ConfigReader.get(appUnderTest() + ".package"))
+                .setAppActivity(ConfigReader.get(appUnderTest() + ".activity"))
                 .setNewCommandTimeout(Duration.ofSeconds(ConfigReader.getInt("timeout.new.command")));
 
         driver = new AndroidDriver(buildServerUrl(), options);
         wait = new WebDriverWait(driver, Duration.ofSeconds(ConfigReader.getInt("timeout.explicit.wait")));
+    }
+
+    // Which app's config keys to use; subclasses override this for other apps
+    protected String appUnderTest() {
+        return "settings";
     }
 
     @AfterClass(alwaysRun = true)

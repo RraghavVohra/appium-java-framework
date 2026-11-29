@@ -28,6 +28,13 @@ public abstract class BasePage {
         waitForVisible(locator).click();
     }
 
+    // Tap first so the field is focused (needed for Flutter fields), then type
+    protected void typeInto(By locator, String text) {
+        WebElement field = waitForVisible(locator);
+        field.click();
+        field.sendKeys(text);
+    }
+
     protected boolean isVisible(By locator) {
         return !driver.findElements(locator).isEmpty() && driver.findElement(locator).isDisplayed();
     }

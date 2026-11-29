@@ -11,7 +11,7 @@ import org.testng.annotations.Test;
  */
 public class SettingsNavigationTest extends BaseTest {
 
-    @Test
+    @Test(groups = "regression")
     public void openNetworkAndInternetScreen() {
         NetworkAndInternetPage networkPage = new SettingsHomePage(driver, wait)
                 .openNetworkAndInternet();
