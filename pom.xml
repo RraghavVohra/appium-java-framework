@@ -21,6 +21,13 @@
             <artifactId>java-client</artifactId>
             <version>11.0.0</version>
         </dependency>
+        <!-- Selenium support: explicit waits (WebDriverWait, ExpectedConditions) -->
+        <!-- Keep the version equal to selenium-api pulled by java-client (see External Libraries) -->
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-support</artifactId>
+            <version>4.54.0</version>
+        </dependency>
 
         <!-- TestNG: test runner (@Test, @BeforeClass, assertions, reports) -->
         <dependency>
